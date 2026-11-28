@@ -565,6 +565,13 @@ public class Timer {
                 throw new IllegalStateException("Timer was canceled");
             }
 
+            // CPU speed setting: midlet-visible delays are shortened by the speed multiplier
+            delay = javax.microedition.shell.MidletSystem.scaleDelay(delay);
+            period = javax.microedition.shell.MidletSystem.scaleDelay(period);
+            if (period == 0) {
+                period = 1;
+            }
+
             long when = delay + System.currentTimeMillis();
 
             if (when < 0) {

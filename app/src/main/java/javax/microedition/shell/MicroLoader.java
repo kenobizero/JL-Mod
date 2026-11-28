@@ -260,6 +260,7 @@ public class MicroLoader {
 
 			Displayable.setVirtualSize(params.screenWidth, params.screenHeight);
 			EventQueue.setImmediate(params.immediateMode);
+			MidletSystem.setSpeed(params.cpuSpeed);
 			ShaderInfo shader = params.shader;
 			if (shader != null) {
 				shader.dir = workDir + Config.SHADERS_DIR;

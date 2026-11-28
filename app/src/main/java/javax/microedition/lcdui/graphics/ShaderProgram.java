@@ -46,8 +46,8 @@ public class ShaderProgram {
 			String vertex = shader.vertex;
 			String fragment = shader.fragment;
 			if (vertex != null && fragment != null) {
-				String vertexCode = FileUtils.getText(shader.dir + vertex);
-				String fragmentCode = FileUtils.getText(shader.dir + fragment);
+				String vertexCode = readCode(shader, vertex);
+				String fragmentCode = readCode(shader, fragment);
 				if (createProgram(vertexCode, fragmentCode) != -1) {
 					glReleaseShaderCompiler();
 					return;
@@ -62,6 +62,14 @@ public class ShaderProgram {
 		if (program == -1) {
 			throw new RuntimeException("Init shader program error: see log for detail");
 		}
+	}
+
+	/** Built-in shaders are referenced as "asset:shaders/name.fsh", user shaders by file name. */
+	private static String readCode(ShaderInfo shader, String name) {
+		if (name.startsWith(ShaderInfo.ASSET_PREFIX)) {
+			return ContextHolder.getAssetAsString(name.substring(ShaderInfo.ASSET_PREFIX.length()));
+		}
+		return FileUtils.getText(shader.dir + name);
 	}
 
 	public int createProgram(String vertex, String fragment) {

@@ -68,6 +68,12 @@ public class AndroidMethodVisitor extends MethodVisitor {
 					mv.visitMethodInsn(opcode, owner, "sleep", "(J)V", false);
 					return;
 				}
+				if (opcode == INVOKESTATIC && name.equals("sleep")
+						&& (desc.equals("(J)V") || desc.equals("(JI)V"))) {
+					// CPU speed setting: scale sleeps by the configured multiplier
+					mv.visitMethodInsn(opcode, "javax/microedition/shell/MidletSystem", name, desc, itf);
+					return;
+				}
 				break;
 			case "java/lang/String":
 				if (name.equals("<init>") && desc.startsWith("([B") && !desc.endsWith("Ljava/lang/String;)V")) {
@@ -121,6 +127,12 @@ public class AndroidMethodVisitor extends MethodVisitor {
 				break;
 			case "java/lang/System":
 				if (opcode == INVOKESTATIC && name.equals("getProperty")) {
+					mv.visitMethodInsn(opcode, "javax/microedition/shell/MidletSystem", name, desc, itf);
+					return;
+				}
+				if (opcode == INVOKESTATIC && (name.equals("currentTimeMillis") || name.equals("nanoTime"))
+						&& desc.equals("()J")) {
+					// CPU speed setting: virtual clock running faster than the real one
 					mv.visitMethodInsn(opcode, "javax/microedition/shell/MidletSystem", name, desc, itf);
 					return;
 				}

@@ -57,6 +57,13 @@
         <item>@string/pref_graphics_hw_gles</item>
         <item>@string/pref_graphics_hw_view</item>
     </string-array>
+    <string-array name="pref_cpu_speed_entries" translatable="false">
+        <item>1x</item>
+        <item>2x</item>
+        <item>3x</item>
+        <item>4x</item>
+        <item>5x</item>
+    </string-array>
     <string-array name="pref_scale_type_entries" >
         <item>@string/pref_screen_scale_type_none</item>
         <item>@string/pref_screen_scale_type_fit</item>

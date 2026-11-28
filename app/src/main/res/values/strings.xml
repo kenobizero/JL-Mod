@@ -56,6 +56,7 @@
     <string name="help_message">&#8226; Enabling filtering in some cases can greatly reduce performance. Disable this option if game is too slow.&lt;BR>&#8226; Image flickering issues can be fixed by enabling the "Immediate processing mode" option.</string>
     <string name="hide_buttons">Hide buttons</string>
     <string name="identity_filter">Fast (no filter)</string>
+    <string name="shader_xbrz">xBRZ (built-in)</string>
     <string name="install">install</string>
     <string name="install_done">Application successfully installed!</string>
     <string name="install_jar_needed">Select the JAR file</string>
@@ -133,6 +134,7 @@
     <string name="pref_language">Language</string>
     <string name="PREF_LAYOUT">Layout</string>
     <string name="PREF_LIMIT_FPS">Limit FPS</string>
+    <string name="PREF_CPU_SPEED">CPU speed</string>
     <string name="pref_map_keys">Key mappings (GamePad)</string>
     <string name="pref_mascot_summary">Show message when using</string>
     <string name="pref_mascot_title">Detect Mascot Capsule 3D</string>

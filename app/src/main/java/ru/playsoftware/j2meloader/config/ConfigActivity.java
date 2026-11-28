@@ -452,6 +452,10 @@ public class ConfigActivity extends AppCompatActivity implements View.OnClickLis
 			Collections.sort(shaders);
 		}
 		shaders.add(0, new ShaderInfo(getString(R.string.identity_filter), "woesss"));
+		ShaderInfo xbrz = new ShaderInfo(getString(R.string.shader_xbrz), "built-in");
+		xbrz.vertex = ShaderInfo.ASSET_PREFIX + "shaders/simple.vsh";
+		xbrz.fragment = ShaderInfo.ASSET_PREFIX + "shaders/xbrz.fsh";
+		shaders.add(1, xbrz);
 		adapter.notifyDataSetChanged();
 		ShaderInfo selected = params.shader;
 		if (selected != null) {
@@ -623,6 +627,7 @@ public class ConfigActivity extends AppCompatActivity implements View.OnClickLis
 		binding.cxTouchInput.setChecked(params.touchInput);
 		int fpsLimit = params.fpsLimit;
 		binding.etFpsLimit.setText(fpsLimit > 0 ? Integer.toString(fpsLimit) : "");
+		binding.spCpuSpeed.setSelection(Math.max(1, Math.min(5, params.cpuSpeed)) - 1);
 
 		binding.spLayout.setSelection(params.keyCodesLayout);
 		binding.spButtonsShape.setSelection(params.vkButtonShape);
@@ -698,6 +703,7 @@ public class ConfigActivity extends AppCompatActivity implements View.OnClickLis
 			} catch (NumberFormatException e) {
 				params.fpsLimit = 0;
 			}
+			params.cpuSpeed = binding.spCpuSpeed.getSelectedItemPosition() + 1;
 
 			try {
 				params.fontSizeSmall = Integer.parseInt(binding.tfFontSizeSmall.getText().toString());

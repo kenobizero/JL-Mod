@@ -97,6 +97,10 @@ public class ProfileModel {
 	@SerializedName("FpsLimit")
 	public int fpsLimit;
 
+	/** CPU speed multiplier 1..5 (virtual clock scale seen by the midlet) */
+	@SerializedName("CpuSpeed")
+	public int cpuSpeed = 1;
+
 	@SerializedName("ForceFullscreen")
 	public boolean forceFullscreen;
 

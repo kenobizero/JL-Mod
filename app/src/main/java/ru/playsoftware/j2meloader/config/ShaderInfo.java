@@ -24,6 +24,8 @@ import androidx.annotation.NonNull;
 import com.google.gson.annotations.SerializedName;
 
 public class ShaderInfo implements Comparable<ShaderInfo>, Parcelable {
+	/** Prefix of a fragment/vertex name that refers to a shader bundled in the app assets. */
+	public static final String ASSET_PREFIX = "asset:";
 	public transient String dir;
 	@SerializedName("fragment")
 	public String fragment;

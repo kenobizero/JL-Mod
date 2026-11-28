@@ -426,7 +426,6 @@
                 android:id="@+id/tvLimitFps"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/height_config_row"
-                android:layout_marginBottom="9dp"
                 android:gravity="center_vertical"
                 android:text="@string/PREF_LIMIT_FPS"
                 android:textAppearance="?android:attr/textAppearanceSmall"
@@ -442,7 +441,6 @@
                 style="@style/EditTextStyle"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/height_config_row"
-                android:layout_marginBottom="9dp"
                 android:width="0dp"
                 android:gravity="center"
                 android:hint="@string/unlimited"
@@ -454,12 +452,40 @@
                 app:layout_constraintTop_toBottomOf="@+id/cxShowFps"
                 tools:ignore="UnusedAttribute" />
 
+            <TextView
+                android:id="@+id/tvCpuSpeed"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_config_row"
+                android:layout_marginBottom="9dp"
+                android:gravity="center_vertical"
+                android:text="@string/PREF_CPU_SPEED"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toStartOf="@+id/barrierScreenConfig"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvLimitFps"
+                app:layout_constraintWidth_min="wrap" />
+
+            <Spinner
+                android:id="@+id/spCpuSpeed"
+                style="@style/SwitchStyle"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_config_row"
+                android:layout_marginBottom="9dp"
+                android:entries="@array/pref_cpu_speed_entries"
+                android:textColor="?attr/textColorSecondary"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/barrierScreenConfig"
+                app:layout_constraintTop_toBottomOf="@+id/etFpsLimit" />
+
             <androidx.constraintlayout.widget.Barrier
                 android:id="@+id/barrierScreenConfig"
                 android:layout_width="10dp"
                 android:layout_height="match_parent"
                 app:barrierDirection="end"
-                app:constraint_referenced_ids="tvSkinTitle,textView3,cmdScreenBack,textView4,tvScaleType,tvGraphicsMode,tvLimitFps,tvScreenGravity,tvScreenPadding" />
+                app:constraint_referenced_ids="tvSkinTitle,textView3,cmdScreenBack,textView4,tvScaleType,tvGraphicsMode,tvLimitFps,tvCpuSpeed,tvScreenGravity,tvScreenPadding" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout><!-- Screen -->
